@@ -1,103 +1,188 @@
-import Image from "next/image";
+/**
+ * MAIN LANDING PAGE
+ *
+ * This is your home page that combines all components into a complete lead capture website.
+ *
+ * HOW TO CUSTOMIZE THIS PAGE:
+ * 1. Edit the content in the sections below (headlines, text, features, etc.)
+ * 2. Rearrange components by moving their JSX code
+ * 3. Remove components you don't need
+ * 4. Add new sections by creating new components in /components
+ *
+ * STRUCTURE:
+ * - Hero: Top section with main headline and CTA
+ * - Features: Grid of benefits/features
+ * - CTA: Call-to-action section
+ * - LeadForm: Form to capture leads
+ * - Footer: Bottom section with links
+ */
+
+import Hero from '@/components/Hero';
+import Features from '@/components/Features';
+import CTA from '@/components/CTA';
+import LeadForm from '@/components/LeadForm';
+import Footer from '@/components/Footer';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  // ============================================
+  // CUSTOMIZE YOUR CONTENT BELOW
+  // ============================================
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+  // FEATURES DATA - Add, remove, or edit features
+  const features = [
+    {
+      icon: '🚀',
+      title: 'Fast Setup',
+      description: 'Get your landing page up and running in minutes with our pre-built components and clear documentation.'
+    },
+    {
+      icon: '🎨',
+      title: 'Fully Customizable',
+      description: 'Every color, font, and layout can be easily adjusted to match your brand identity perfectly.'
+    },
+    {
+      icon: '📱',
+      title: 'Mobile Responsive',
+      description: 'Looks great on all devices - from smartphones to desktop computers, ensuring the best user experience.'
+    },
+    {
+      icon: '⚡',
+      title: 'High Performance',
+      description: 'Built with Next.js and optimized for speed, your site will load fast and rank well in search engines.'
+    },
+    {
+      icon: '🔒',
+      title: 'Secure & Reliable',
+      description: 'Enterprise-grade security and reliability to protect your leads and maintain your reputation.'
+    },
+    {
+      icon: '📊',
+      title: 'Easy Integration',
+      description: 'Connect with your favorite tools and services - CRM, email marketing, analytics, and more.'
+    }
+  ];
+
+  // FORM FIELDS DATA - Customize what information you collect
+  const formFields = [
+    {
+      name: 'name',
+      label: 'Full Name',
+      type: 'text' as const,
+      placeholder: 'John Doe',
+      required: true
+    },
+    {
+      name: 'email',
+      label: 'Email Address',
+      type: 'email' as const,
+      placeholder: 'john@example.com',
+      required: true
+    },
+    {
+      name: 'phone',
+      label: 'Phone Number',
+      type: 'tel' as const,
+      placeholder: '(555) 123-4567',
+      required: false
+    },
+    {
+      name: 'message',
+      label: 'Message',
+      type: 'textarea' as const,
+      placeholder: 'Tell us about your project...',
+      required: false
+    }
+  ];
+
+  // FOOTER LINKS - Add your footer navigation
+  const footerLinks = [
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Contact', href: '#lead-form' }
+  ];
+
+  // ============================================
+  // PAGE STRUCTURE
+  // ============================================
+
+  return (
+    <main>
+      {/*
+        HERO SECTION
+        First thing visitors see - make it compelling!
+        Customize: headline, subheadline, button text, colors
+      */}
+      <Hero
+        headline="Build Beautiful Landing Pages in Minutes"
+        subheadline="A customizable Next.js theme designed for high-converting lead capture websites. No coding required to get started."
+        ctaText="Get Started Free"
+        ctaLink="#lead-form"
+        backgroundColor="bg-gradient-to-r from-blue-600 to-purple-600"
+        // Optional: Add background image
+        // backgroundImage="/hero-bg.jpg"
+      />
+
+      {/*
+        FEATURES SECTION
+        Showcase your key benefits or features
+        Customize: title, subtitle, features array, number of columns
+      */}
+      <Features
+        title="Everything You Need to Succeed"
+        subtitle="Powerful features designed to help you capture more leads and grow your business"
+        features={features}
+        columns={3}
+        backgroundColor="bg-gray-50"
+      />
+
+      {/*
+        CTA SECTION
+        Encourage action before the form
+        Customize: headline, subheadline, button text, colors
+      */}
+      <CTA
+        headline="Ready to Get Started?"
+        subheadline="Join thousands of businesses already using our platform"
+        buttonText="Start Your Free Trial"
+        buttonLink="#lead-form"
+        backgroundColor="bg-blue-600"
+        textColor="text-white"
+        buttonBackgroundColor="bg-white"
+        buttonTextColor="text-blue-600"
+      />
+
+      {/*
+        LEAD FORM SECTION
+        Capture visitor information
+        Customize: title, subtitle, form fields, submit button text
+        Connect to your backend in LeadForm.tsx
+      */}
+      <LeadForm
+        title="Let's Talk"
+        subtitle="Fill out the form below and we'll get back to you within 24 hours"
+        fields={formFields}
+        submitButtonText="Send Message"
+        backgroundColor="bg-white"
+        // Optional: Add custom submit handler
+        // onSubmit={async (data) => {
+        //   await fetch('/api/leads', {
+        //     method: 'POST',
+        //     body: JSON.stringify(data)
+        //   });
+        // }}
+      />
+
+      {/*
+        FOOTER SECTION
+        Bottom of the page with links and copyright
+        Customize: company name, links, colors
+      */}
+      <Footer
+        companyName="Your Company"
+        links={footerLinks}
+        backgroundColor="bg-gray-900"
+        textColor="text-gray-300"
+      />
+    </main>
   );
 }
