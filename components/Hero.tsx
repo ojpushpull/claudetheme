@@ -31,7 +31,7 @@ export default function Hero({
 }: HeroProps) {
   return (
     <section
-      className={`relative min-h-screen flex items-center justify-center ${backgroundColor}`}
+      className={`relative 300px flex items-center justify-center ${backgroundColor}`}
       style={backgroundImage ? {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',

@@ -113,9 +113,9 @@ export default function Home() {
         Customize: headline, subheadline, button text, colors
       */}
       <Hero
-        headline="Build Beautiful Landing Pages in Minutes"
-        subheadline="A customizable Next.js theme designed for high-converting lead capture websites. No coding required to get started."
-        ctaText="Get Started Free"
+        headline="Website Dev Service"
+        subheadline="Websites and Applications built to solve business needs. "
+        ctaText="Get In Touch"
         ctaLink="#lead-form"
         backgroundColor="bg-gradient-to-r from-blue-600 to-purple-600"
         // Optional: Add background image
@@ -128,7 +128,7 @@ export default function Home() {
         Customize: title, subtitle, features array, number of columns
       */}
       <Features
-        title="Everything You Need to Succeed"
+        title=""
         subtitle="Powerful features designed to help you capture more leads and grow your business"
         features={features}
         columns={3}
