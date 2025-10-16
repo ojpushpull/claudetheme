@@ -132,7 +132,7 @@ export default function LeadForm({
                   placeholder={field.placeholder}
                   required={field.required}
                   rows={4}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition"
                 />
               ) : (
                 <input
@@ -143,7 +143,7 @@ export default function LeadForm({
                   onChange={handleChange}
                   placeholder={field.placeholder}
                   required={field.required}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition"
                 />
               )}
             </div>
@@ -153,7 +153,7 @@ export default function LeadForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-blue-600 text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-blue-700 transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
+            className="w-full bg-green-700 text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-green-800 transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
           >
             {isSubmitting ? 'Submitting...' : submitButtonText}
           </button>

@@ -27,7 +27,7 @@ export default function Hero({
   ctaText,
   ctaLink,
   backgroundImage,
-  backgroundColor = 'bg-gradient-to-r from-blue-600 to-purple-600'
+  backgroundColor = 'bg-gradient-to-r from-green-700 to-blue-700'
 }: HeroProps) {
   return (
     <section
@@ -59,7 +59,7 @@ export default function Hero({
         {/* CTA Button - customize colors, size, and hover effects */}
         <a
           href={ctaLink}
-          className="inline-block bg-white text-blue-600 font-semibold px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-xl"
+          className="inline-block bg-white text-green-700 font-semibold px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-xl"
         >
           {ctaText}
         </a>

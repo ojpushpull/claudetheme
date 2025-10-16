@@ -31,34 +31,34 @@ export default function Home() {
   // FEATURES DATA - Add, remove, or edit features
   const features = [
     {
-      icon: '🚀',
-      title: 'Fast Setup',
-      description: 'Get your landing page up and running in minutes with our pre-built components and clear documentation.'
+      icon: '🐀',
+      title: 'Rodent Control & Removal',
+      description: 'Expert elimination of rats and mice throughout NYC. We use proven methods to remove infestations and prevent future invasions in your home or business.'
     },
     {
-      icon: '🎨',
-      title: 'Fully Customizable',
-      description: 'Every color, font, and layout can be easily adjusted to match your brand identity perfectly.'
+      icon: '🛏️',
+      title: 'Bed Bug Treatments',
+      description: 'Comprehensive bed bug extermination using heat treatments and chemical solutions. We guarantee complete elimination of all life stages.'
     },
     {
-      icon: '📱',
-      title: 'Mobile Responsive',
-      description: 'Looks great on all devices - from smartphones to desktop computers, ensuring the best user experience.'
+      icon: '🪳',
+      title: 'Cockroach Extermination',
+      description: 'Safe and effective cockroach removal for residential and commercial properties. Fast-acting treatments that target nests and entry points.'
     },
     {
-      icon: '⚡',
-      title: 'High Performance',
-      description: 'Built with Next.js and optimized for speed, your site will load fast and rank well in search engines.'
+      icon: '🐜',
+      title: 'Ant & Insect Control',
+      description: 'Professional solutions for ants, spiders, wasps, and other insects. Eco-friendly options available for families with children and pets.'
     },
     {
-      icon: '🔒',
-      title: 'Secure & Reliable',
-      description: 'Enterprise-grade security and reliability to protect your leads and maintain your reputation.'
+      icon: '🏢',
+      title: 'Commercial Services',
+      description: 'Customized pest management for restaurants, offices, and retail spaces. Regular inspections and treatments to maintain health code compliance.'
     },
     {
-      icon: '📊',
-      title: 'Easy Integration',
-      description: 'Connect with your favorite tools and services - CRM, email marketing, analytics, and more.'
+      icon: '🛡️',
+      title: 'Prevention Plans',
+      description: 'Year-round protection with scheduled maintenance visits. Stop pests before they become a problem with our proactive prevention programs.'
     }
   ];
 
@@ -72,33 +72,49 @@ export default function Home() {
       required: true
     },
     {
-      name: 'email',
-      label: 'Email Address',
-      type: 'email' as const,
-      placeholder: 'john@example.com',
-      required: true
-    },
-    {
       name: 'phone',
       label: 'Phone Number',
       type: 'tel' as const,
       placeholder: '(555) 123-4567',
+      required: true
+    },
+    {
+      name: 'email',
+      label: 'Email Address',
+      type: 'email' as const,
+      placeholder: 'john@example.com',
       required: false
     },
     {
+      name: 'address',
+      label: 'Address / Borough',
+      type: 'text' as const,
+      placeholder: 'Manhattan, Brooklyn, Queens, Bronx, or Staten Island',
+      required: true
+    },
+    {
+      name: 'pest_type',
+      label: 'Type of Pest Problem',
+      type: 'text' as const,
+      placeholder: 'Rodents, Bed Bugs, Cockroaches, Ants, etc.',
+      required: true
+    },
+    {
       name: 'message',
-      label: 'Message',
+      label: 'Additional Details',
       type: 'textarea' as const,
-      placeholder: 'Tell us about your project...',
+      placeholder: 'Please describe your pest problem and urgency level...',
       required: false
     }
   ];
 
   // FOOTER LINKS - Add your footer navigation
   const footerLinks = [
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
-    { label: 'Contact', href: '#lead-form' }
+    { label: 'Services', href: '#services' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact', href: '#lead-form' },
+    { label: 'Reviews', href: '/reviews' },
+    { label: 'Privacy Policy', href: '/privacy' }
   ];
 
   // ============================================
@@ -117,7 +133,7 @@ export default function Home() {
         subheadline="Websites and Applications built to solve business needs. "
         ctaText="Get In Touch"
         ctaLink="#lead-form"
-        backgroundColor="bg-gradient-to-r from-blue-600 to-purple-600"
+        backgroundColor="bg-gradient-to-r from-green-700 to-blue-700"
         // Optional: Add background image
         // backgroundImage="/hero-bg.jpg"
       />
@@ -128,7 +144,7 @@ export default function Home() {
         Customize: title, subtitle, features array, number of columns
       */}
       <Features
-        title=""
+        title="Complete Web Solutions"
         subtitle="Powerful features designed to help you capture more leads and grow your business"
         features={features}
         columns={3}
@@ -141,14 +157,14 @@ export default function Home() {
         Customize: headline, subheadline, button text, colors
       */}
       <CTA
-        headline="Ready to Get Started?"
-        subheadline="Join thousands of businesses already using our platform"
-        buttonText="Start Your Free Trial"
+        headline="Licensed & Insured NYC Exterminators"
+        subheadline="Same-day service available • 24/7 emergency response • Serving all five boroughs • 100% satisfaction guarantee"
+        buttonText="Call Now: (555) NYC-PEST"
         buttonLink="#lead-form"
-        backgroundColor="bg-blue-600"
+        backgroundColor="bg-green-700"
         textColor="text-white"
         buttonBackgroundColor="bg-white"
-        buttonTextColor="text-blue-600"
+        buttonTextColor="text-green-700"
       />
 
       {/*
@@ -158,10 +174,10 @@ export default function Home() {
         Connect to your backend in LeadForm.tsx
       */}
       <LeadForm
-        title="Let's Talk"
-        subtitle="Fill out the form below and we'll get back to you within 24 hours"
+        title="Schedule Your Free Inspection"
+        subtitle="Fast response across Manhattan, Brooklyn, Queens, Bronx, and Staten Island. We'll contact you within 2 hours during business hours."
         fields={formFields}
-        submitButtonText="Send Message"
+        submitButtonText="Request Free Inspection"
         backgroundColor="bg-white"
         // Optional: Add custom submit handler
         // onSubmit={async (data) => {
@@ -178,7 +194,7 @@ export default function Home() {
         Customize: company name, links, colors
       */}
       <Footer
-        companyName="Your Company"
+        companyName="Charlie's Pest Control"
         links={footerLinks}
         backgroundColor="bg-gray-900"
         textColor="text-gray-300"
